@@ -3,8 +3,8 @@ CC     = gcc $(CFLAGS)
 
 all : main 
 
-main: main.c main.h
-	${CC} main.c -o main
+main: day1.c day1.h
+	${CC} day1.c -o day1 
 # cleaning target to remove compiled programs/objects
 clean :
-	rm -f $(PROGRAMS) *.o
+	rm -f day1

@@ -1,4 +1,4 @@
-#include "main.h"
+#include "day1.h"
 void update_maxes(int *min_max1, int *min_max2, int *min_max3, int current,
                   int count) {
   // if count is equal to zero is means it was never in the list of IDs
@@ -71,7 +71,6 @@ int main(int argc, char **argv) {
   }
 
   for (int i = 0; i < 1000; i++) {
-    printf("Number %d with count %d\n", i, bucket[i]);
     update_maxes(min_max1, min_max2, min_max3, i, bucket[i]);
   }
 
