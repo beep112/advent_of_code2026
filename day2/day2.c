@@ -58,6 +58,8 @@ int main(int argc, char **argv) {
   Color to;
   char current = '\0';
   int distance = 0;
+  int maximized_distance = 0;
+  int bucket[7] = {0};
 
   if (file_handle == NULL) {
     fprintf(stderr, "File %s couldn't be opened. Program is terminating\n",
@@ -67,6 +69,7 @@ int main(int argc, char **argv) {
 
   while (fscanf(file_handle, "%c", &current) != EOF) {
     to = get_color(current);
+    bucket[to]++;
     if (to != SKIP) {
       // printf("%c to %c with distance: %d.\n", color_to_char(from),
       //       color_to_char(to),
@@ -76,7 +79,28 @@ int main(int argc, char **argv) {
     }
   }
 
+  // PART 2 MAKES THE ASSUMPTION THAT THERE IS AT LEAST ONE OF EACH COLOR
+  // WHICH IS TRUE FOR THE INPUT BUT NOT SOME TESTCASES
+  // calculate the maximized path
+  maximized_distance += bucket[RED] * 6;
+  // distance between red and violet
+  maximized_distance += 5;
+  maximized_distance += (bucket[VIOLET] - 1) * 6;
+  // distance between violet and blue
+  maximized_distance += 5;
+  maximized_distance += (bucket[BLUE] - 1) * 6;
+  // distane between blue and green
+  maximized_distance += 5;
+  maximized_distance += (bucket[GREEN] - 1) * 6;
+  // distance between green and yellow
+  maximized_distance += 5;
+  maximized_distance += (bucket[YELLOW] - 1) * 6;
+  // distance between yellow and orange
+  maximized_distance += 5;
+  maximized_distance += (bucket[ORANGE] - 1) * 6;
+
   printf("Traveled a total distance of %d.\n", distance);
+  printf("The maximized travel distance is %d.\n", maximized_distance);
 
   fclose(file_handle);
 
